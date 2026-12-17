@@ -265,7 +265,7 @@ public class AethersentMeteor extends AbstractHurtingProjectile implements Trail
 	@Nullable
 	@Override
 	protected ParticleOptions getTrailParticle() {
-		return null;
+		return ESParticles.AETHERSENT_SMOKE.get();
 	}
 
 	protected float getSoundVolume() {

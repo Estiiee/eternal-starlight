@@ -101,6 +101,7 @@ public class ThirstWalker extends Monster implements MultiBehaviorUser, NeutralM
 
 	@Override
 	protected void defineSynchedData() {
+		super.defineSynchedData();
 		this.entityData.define(BEHAVIOR_STATE, 0);
 		this.entityData.define(BEHAVIOR_TICKS, 0);
 		this.entityData.define(INTENTIONAL_ATTACK, false);

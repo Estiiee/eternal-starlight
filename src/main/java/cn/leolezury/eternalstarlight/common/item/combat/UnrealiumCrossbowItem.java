@@ -1,31 +1,27 @@
 package cn.leolezury.eternalstarlight.common.item.combat;
 
+import cn.leolezury.eternalstarlight.common.item.interfaces.ArrowCustomizer;
 import cn.leolezury.eternalstarlight.common.util.ESConventionalTags;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 
-public class UnrealiumCrossbowItem extends CrossbowItem {
+public class UnrealiumCrossbowItem extends CrossbowItem implements ArrowCustomizer {
 	public UnrealiumCrossbowItem(Properties properties) {
 		super(properties);
 	}
 
-	/*
 	@Override
-	protected Projectile createProjectile(Level level, LivingEntity shooter, ItemStack weapon, ItemStack ammo, boolean isCrit) {
-		Projectile projectile = super.createProjectile(level, shooter, weapon, ammo, isCrit);
-		if (projectile instanceof AbstractArrow arrow) {
-			arrow.setBaseDamage(arrow.getBaseDamage() + 0.6 + arrow.getPierceLevel() * 0.1);
-			arrow.setPierceLevel(Byte.MAX_VALUE);
-		}
-		return projectile;
+	public void customizeArrow(AbstractArrow arrow, LivingEntity shooter, ItemStack weapon) {
+		arrow.setBaseDamage(arrow.getBaseDamage() + 0.6 + arrow.getPierceLevel() * 0.1);
+		arrow.setPierceLevel(Byte.MAX_VALUE);
 	}
 
 	@Override
-	protected void shootProjectile(LivingEntity shooter, Projectile projectile, int index, float velocity, float inaccuracy, float angle, @Nullable LivingEntity target) {
-		super.shootProjectile(shooter, projectile, index, velocity, inaccuracy, angle, target);
-		projectile.setDeltaMovement(projectile.getDeltaMovement().scale(1.5));
+	public float getVelocityMultiplier() {
+		return 1.5F;
 	}
-	 */
 
 	@Override
 	public boolean isValidRepairItem(ItemStack stack, ItemStack repairCandidate) {

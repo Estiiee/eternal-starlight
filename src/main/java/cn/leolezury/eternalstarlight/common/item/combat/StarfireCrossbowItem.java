@@ -1,25 +1,24 @@
 package cn.leolezury.eternalstarlight.common.item.combat;
 
+import cn.leolezury.eternalstarlight.common.handler.ESCommonHandler;
+import cn.leolezury.eternalstarlight.common.item.interfaces.ArrowCustomizer;
+import cn.leolezury.eternalstarlight.common.registry.ESDataAttachments;
 import cn.leolezury.eternalstarlight.common.registry.ESItems;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 
-public class StarfireCrossbowItem extends CrossbowItem {
+public class StarfireCrossbowItem extends CrossbowItem implements ArrowCustomizer{
 	public StarfireCrossbowItem(Properties properties) {
 		super(properties);
 	}
 
-	/*
 	@Override
-	protected Projectile createProjectile(Level level, LivingEntity shooter, ItemStack weapon, ItemStack ammo, boolean isCrit) {
-		Projectile projectile = super.createProjectile(level, shooter, weapon, ammo, isCrit);
-		ESDataAttachments.ARROW_TYPE.setData(projectile, ESCommonHandler.STARFIRE_ARROW);
-		if (projectile instanceof AbstractArrow arrow) {
-			arrow.setBaseDamage(arrow.getBaseDamage() + 0.25);
-		}
-		return projectile;
+	public void customizeArrow(AbstractArrow arrow, LivingEntity shooter, ItemStack weapon) {
+		ESDataAttachments.ARROW_TYPE.setData(arrow, ESCommonHandler.STARFIRE_ARROW);
+		arrow.setBaseDamage(arrow.getBaseDamage() + 0.25F);
 	}
-	 */
 
 	@Override
 	public boolean isValidRepairItem(ItemStack stack, ItemStack repairCandidate) {

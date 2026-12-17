@@ -15,6 +15,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.RenderTypeHelper;
+import net.minecraftforge.client.model.data.ModelData;
 
 public interface ESClientPlatform {
 	ESClientPlatform INSTANCE = new ESForgeClientPlatform(); //loom architectury remnant
@@ -34,7 +35,10 @@ public interface ESClientPlatform {
 	BakedModel getGlowingBakedModel(BakedModel origin);
 
 	default void renderBlock(BlockRenderDispatcher dispatcher, PoseStack stack, MultiBufferSource multiBufferSource, Level level, BlockState state, BlockPos pos, long seed) {
-		dispatcher.getModelRenderer().tesselateBlock(level, dispatcher.getBlockModel(state), state, pos, stack, multiBufferSource.getBuffer(RenderTypeHelper.getMovingBlockRenderType(RenderType.solid())), false, RandomSource.create(), seed, OverlayTexture.NO_OVERLAY);
+		BakedModel model = dispatcher.getBlockModel(state);
+		for (RenderType type : model.getRenderTypes(state, RandomSource.create(seed), ModelData.EMPTY)) {
+			dispatcher.getModelRenderer().tesselateBlock(level, model, state, pos, stack, multiBufferSource.getBuffer(RenderTypeHelper.getMovingBlockRenderType(type)), false, RandomSource.create(seed), seed, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, type);
+		}
 	}
 
 	default void renderBlock(BlockRenderDispatcher dispatcher, PoseStack stack, MultiBufferSource multiBufferSource, Level level, BlockState state, BlockPos pos, long seed, RenderType renderType) {

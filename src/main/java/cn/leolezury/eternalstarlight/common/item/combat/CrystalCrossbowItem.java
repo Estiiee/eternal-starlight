@@ -1,31 +1,29 @@
 package cn.leolezury.eternalstarlight.common.item.combat;
 
+import cn.leolezury.eternalstarlight.common.handler.ESCommonHandler;
+import cn.leolezury.eternalstarlight.common.item.interfaces.ArrowCustomizer;
+import cn.leolezury.eternalstarlight.common.registry.ESDataAttachments;
 import cn.leolezury.eternalstarlight.common.util.ESConventionalTags;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 
-public class CrystalCrossbowItem extends CrossbowItem {
+public class CrystalCrossbowItem extends CrossbowItem implements ArrowCustomizer {
 	public CrystalCrossbowItem(Properties properties) {
 		super(properties);
 	}
 
-	/*
 	@Override
-	protected Projectile createProjectile(Level level, LivingEntity shooter, ItemStack weapon, ItemStack ammo, boolean isCrit) {
-		Projectile projectile = super.createProjectile(level, shooter, weapon, ammo, isCrit);
-		ESDataAttachments.ARROW_TYPE.setData(projectile, ESCommonHandler.CRYSTAL_ARROW);
-		if (projectile instanceof AbstractArrow arrow) {
-			arrow.setBaseDamage(arrow.getBaseDamage() + 0.25);
-		}
-		return projectile;
+	public void customizeArrow(AbstractArrow arrow, LivingEntity shooter, ItemStack weapon) {
+		ESDataAttachments.ARROW_TYPE.setData(arrow, ESCommonHandler.CRYSTAL_ARROW);
+		arrow.setBaseDamage(arrow.getBaseDamage() + 0.25F);
 	}
 
 	@Override
-	protected void shootProjectile(LivingEntity shooter, Projectile projectile, int index, float velocity, float inaccuracy, float angle, @Nullable LivingEntity target) {
-		super.shootProjectile(shooter, projectile, index, velocity, inaccuracy, angle, target);
-		projectile.setDeltaMovement(projectile.getDeltaMovement().scale(1.35));
+	public float getVelocityMultiplier() {
+		return 1.35F;
 	}
-	 */
 
 	@Override
 	public boolean isValidRepairItem(ItemStack stack, ItemStack repairCandidate) {

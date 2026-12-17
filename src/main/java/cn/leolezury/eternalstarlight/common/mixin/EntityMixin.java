@@ -1,5 +1,6 @@
 package cn.leolezury.eternalstarlight.common.mixin;
 
+import cn.leolezury.eternalstarlight.common.handler.ESCommonHandler;
 import cn.leolezury.eternalstarlight.common.particle.ForgeColorParticleOption;
 import cn.leolezury.eternalstarlight.common.registry.ESDataAttachments;
 import cn.leolezury.eternalstarlight.common.registry.ESItems;
@@ -66,6 +67,11 @@ public abstract class EntityMixin {
 			Vec3 speed = living.getDeltaMovement().normalize().offsetRandom(living.getRandom(), 0.3f).scale(-0.2);
 
 			level().addParticle(ForgeColorParticleOption.create(ESParticles.COLORED_INK.get(), FastColor.ARGB32.color(255, 51, 61, 58)), pos.x, pos.y, pos.z, speed.x, speed.y, speed.z);
+		}
+
+		//for arrows
+		if (!(entity instanceof LivingEntity)) {
+			ESCommonHandler.onEntityTick(entity);
 		}
 	}
 
