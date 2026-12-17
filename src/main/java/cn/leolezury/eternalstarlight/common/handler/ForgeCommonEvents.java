@@ -25,7 +25,6 @@ import net.minecraftforge.event.entity.living.*;
 import net.minecraftforge.event.entity.player.AdvancementEvent;
 import net.minecraftforge.event.entity.player.CriticalHitEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.level.LevelEvent;
@@ -273,19 +272,19 @@ public class ForgeCommonEvents {
 				}
 			}
 		}
-	}
 
-	@SubscribeEvent
-	public static void onItemAttributes(ItemAttributeModifierEvent event) {
-		if (event.getSlotType() != EquipmentSlot.MAINHAND) return;
-		int level = EnchantmentHelper.getItemEnchantmentLevel(ESEnchantments.SWIFT_LASH.get(), event.getItemStack());
-		if (level > 0) {
-			event.addModifier(Attributes.ATTACK_SPEED, new AttributeModifier(
-				SwiftLashEnchantment.SWIFT_LASH_UUID,
-				"Swift Lash attack speed",
-				0.2F * level,
-				AttributeModifier.Operation.ADDITION
-			));
+		@SubscribeEvent
+		public static void onItemAttributes(ItemAttributeModifierEvent event) {
+			if (event.getSlotType() != EquipmentSlot.MAINHAND) return;
+			int level = EnchantmentHelper.getItemEnchantmentLevel(ESEnchantments.SWIFT_LASH.get(), event.getItemStack());
+			if (level > 0) {
+				event.addModifier(Attributes.ATTACK_SPEED, new AttributeModifier(
+					SwiftLashEnchantment.SWIFT_LASH_UUID,
+					"Swift Lash attack speed",
+					0.2F * level,
+					AttributeModifier.Operation.ADDITION
+				));
+			}
 		}
 	}
 

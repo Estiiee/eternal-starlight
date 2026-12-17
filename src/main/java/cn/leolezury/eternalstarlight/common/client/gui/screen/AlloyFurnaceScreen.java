@@ -12,10 +12,10 @@ import net.minecraft.world.entity.player.Inventory;
 
 public class AlloyFurnaceScreen extends AbstractContainerScreen<AlloyFurnaceMenu> implements MenuAccess<AlloyFurnaceMenu> {
 	private static final ResourceLocation CONTAINER_BACKGROUND = EternalStarlight.id("textures/gui/screen/alloy_furnace/background.png");
-	private static final ResourceLocation LIT_PROGRESS = EternalStarlight.id("screen/alloy_furnace/lit_progress");
-	private static final ResourceLocation BURN_PROGRESS = EternalStarlight.id("screen/alloy_furnace/burn_progress");
-	private static final ResourceLocation COOLING_PROGRESS = EternalStarlight.id("screen/alloy_furnace/cooling_progress");
-	private static final ResourceLocation OVERHEAT_PROGRESS = EternalStarlight.id("screen/alloy_furnace/overheat_progress");
+	private static final ResourceLocation LIT_PROGRESS = EternalStarlight.id("textures/gui/sprites/screen/alloy_furnace/lit_progress.png");
+	private static final ResourceLocation BURN_PROGRESS = EternalStarlight.id("textures/gui/sprites/screen/alloy_furnace/burn_progress.png");
+	private static final ResourceLocation COOLING_PROGRESS = EternalStarlight.id("textures/gui/sprites/screen/alloy_furnace/cooling_progress.png");
+	private static final ResourceLocation OVERHEAT_PROGRESS = EternalStarlight.id("textures/gui/sprites/screen/alloy_furnace/overheat_progress.png");
 
 	public AlloyFurnaceScreen(AlloyFurnaceMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title);
@@ -37,48 +37,16 @@ public class AlloyFurnaceScreen extends AbstractContainerScreen<AlloyFurnaceMenu
 		guiGraphics.blit(CONTAINER_BACKGROUND, x, y, 0, 0, this.imageWidth, this.imageHeight);
 
 		int litProgress = Mth.ceil(this.menu.getLitProgress() * 13.0F) + 1;
-		guiGraphics.blit(
-			LIT_PROGRESS,
-			this.leftPos + 10,
-			this.topPos + 50 - litProgress,
-			0,
-			14 - litProgress,
-			14,
-			litProgress
-		);
+		guiGraphics.blit(LIT_PROGRESS, leftPos + 10, topPos + 50 - litProgress, 0, 14 - litProgress, 14, litProgress, 14, 14);
 
 		int burnProgress = Mth.ceil(this.menu.getBurnProgress() * 24.0F);
-		guiGraphics.blit(
-			BURN_PROGRESS,
-			this.leftPos + 89,
-			this.topPos + 18,
-			0,
-			0,
-			burnProgress,
-			16
-		);
+		guiGraphics.blit(BURN_PROGRESS, leftPos + 89, topPos + 18, 0, 0, burnProgress, 16, 24, 16);
 
 		int coolingProgress = Mth.ceil(this.menu.getCoolingProgress() * 15.0F) + 1;
-		guiGraphics.blit(
-			COOLING_PROGRESS,
-			this.leftPos + 85,
-			this.topPos + 50 - coolingProgress,
-			0,
-			16 - coolingProgress,
-			16,
-			coolingProgress
-		);
+		guiGraphics.blit(COOLING_PROGRESS, leftPos + 85, topPos + 50 - coolingProgress, 0, 16 - coolingProgress, 16, coolingProgress, 16, 16);
 
 		int overheatProgress = Mth.ceil(this.menu.getOverheatProgress() * 18.0F);
-		guiGraphics.blit(
-			OVERHEAT_PROGRESS,
-			this.leftPos + 89,
-			this.topPos + 34 - overheatProgress,
-			0,
-			18 - overheatProgress,
-			26,
-			overheatProgress
-		);
+		guiGraphics.blit(OVERHEAT_PROGRESS, leftPos + 89, topPos + 34 - overheatProgress, 0, 18 - overheatProgress, 26, overheatProgress, 26, 18);
 	}
 
 	/*

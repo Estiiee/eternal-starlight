@@ -12,7 +12,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 public class CrystalbornCatalystScreen extends AbstractContainerScreen<CrystalbornCatalystMenu> implements MenuAccess<CrystalbornCatalystMenu> {
 	private static final ResourceLocation CONTAINER_BACKGROUND = EternalStarlight.id("textures/gui/screen/crystalborn_catalyst/background.png");
-	private static final ResourceLocation PROGRESS = EternalStarlight.id("screen/crystalborn_catalyst/progress");
+	private static final ResourceLocation PROGRESS = EternalStarlight.id("textures/gui/sprites/screen/crystalborn_catalyst/progress.png");
 
 	public CrystalbornCatalystScreen(CrystalbornCatalystMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title);

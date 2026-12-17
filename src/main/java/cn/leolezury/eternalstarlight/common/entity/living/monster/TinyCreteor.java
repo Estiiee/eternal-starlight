@@ -93,6 +93,7 @@ public class TinyCreteor extends Monster implements PowerableMob {
 
 	@Override
 	protected void defineSynchedData() {
+		super.defineSynchedData();
 		this.entityData.define(IGNITED, false);
 		this.entityData.define(POWERED, false);
 		this.entityData.define(SWELL, 0);

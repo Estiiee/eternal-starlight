@@ -25,7 +25,7 @@ public class SimpleTextToast implements Toast {
 
 	@Override
 	public Toast.Visibility render(GuiGraphics guiGraphics, ToastComponent toastComponent, long timeSinceLastVisible) {
-		guiGraphics.blit(BACKGROUND_SPRITE, 0, 0, 0, 0, this.width(), this.height());
+		guiGraphics.blit(TEXTURE, 0, 0, 0, 0, this.width(), this.height());
 		List<FormattedCharSequence> list = toastComponent.getMinecraft().font.split(text, 125);
 		if (list.size() == 1) {
 			guiGraphics.drawString(toastComponent.getMinecraft().font, title, 30, 7, -1, false);

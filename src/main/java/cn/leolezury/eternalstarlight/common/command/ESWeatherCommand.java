@@ -11,7 +11,9 @@ import com.mojang.brigadier.builder.ArgumentBuilder;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.ResourceArgument;
+import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.commands.arguments.TimeArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -20,23 +22,21 @@ import net.minecraft.util.valueproviders.IntProvider;
 
 public class ESWeatherCommand {
 	public static ArgumentBuilder<CommandSourceStack, ?> register(CommandBuildContext commandBuildContext) {
-		return Commands.literal("weather").requires((commandSourceStack) -> {
-			return commandSourceStack.hasPermission(2);
-		}).then(Commands.argument("weather", StringArgumentType.word()).executes(ctx -> {
-					String id = StringArgumentType.getString(ctx, "weather");
-					AbstractWeather weather = ESWeathers.WEATHERS.get(new ResourceLocation(id));
-					return setWeather(ctx.getSource(), weather, -1);
-				}).then(Commands.argument("duration", TimeArgument.time(1)).executes(ctx -> {
-						String id = StringArgumentType.getString(ctx, "weather");
-						AbstractWeather weather = ESWeathers.WEATHERS.get(new ResourceLocation(id));
-						int duration = IntegerArgumentType.getInteger(ctx, "duration");
-						return setWeather(ctx.getSource(), weather, duration);
-					})))
-			.then(Commands.literal("clear").executes((commandContext) -> {
-			return setClear(commandContext.getSource(), -1);
-		}).then(Commands.argument("duration", TimeArgument.time(1)).executes((commandContext) -> {
-			return setClear(commandContext.getSource(), IntegerArgumentType.getInteger(commandContext, "duration"));
-		})));
+		return Commands.literal("weather")
+			.requires(source -> source.hasPermission(2))
+			.then(Commands.argument("weather", ResourceLocationArgument.id())
+				.suggests((ctx, builder) -> SharedSuggestionProvider.suggestResource(
+					ESWeathers.WEATHERS.values().stream().map(ESWeathers.WEATHERS::getId), builder))
+				.executes(ctx -> setWeather(ctx.getSource(),
+					ESWeathers.WEATHERS.get(ResourceLocationArgument.getId(ctx, "weather")), -1))
+				.then(Commands.argument("duration", TimeArgument.time(1))
+					.executes(ctx -> setWeather(ctx.getSource(),
+						ESWeathers.WEATHERS.get(ResourceLocationArgument.getId(ctx, "weather")),
+						IntegerArgumentType.getInteger(ctx, "duration")))))
+			.then(Commands.literal("clear")
+				.executes(ctx -> setClear(ctx.getSource(), -1))
+				.then(Commands.argument("duration", TimeArgument.time(1))
+					.executes(ctx -> setClear(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "duration")))));
 	}
 
 	private static int getDuration(CommandSourceStack commandSourceStack, int i, IntProvider intProvider) {
@@ -44,6 +44,11 @@ public class ESWeatherCommand {
 	}
 
 	private static int setWeather(CommandSourceStack commandSourceStack, AbstractWeather weather, int duration) {
+		if (weather == null) {
+			commandSourceStack.sendFailure(Component.literal("Unknown weather"));
+			return 0;
+		}
+
 		int trueDuration = getDuration(commandSourceStack, duration, weather.weatherProperties().duration());
 		if (trueDuration > 0 && commandSourceStack.getLevel().dimension() == ESDimensions.STARLIGHT_KEY) {
 			ESWeatherUtil.getOrCreateWeathers(commandSourceStack.getLevel()).setActiveWeather(weather, trueDuration);

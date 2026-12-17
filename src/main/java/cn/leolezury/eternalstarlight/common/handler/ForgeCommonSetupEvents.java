@@ -17,8 +17,8 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 public class ForgeCommonSetupEvents {
 
-	@Mod.EventBusSubscriber(modid = EternalStarlight.ID)
-	public static class ForgeEvents {
+	@Mod.EventBusSubscriber(modid = EternalStarlight.ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+	public static class ModEvents {
 
 		@SubscribeEvent
 		public static void onSetup(FMLCommonSetupEvent event) {
@@ -26,10 +26,6 @@ public class ForgeCommonSetupEvents {
 			event.enqueueWork(() -> FluidInteractionRegistry.addInteraction(ESFluidTypes.ETHER.get(), new FluidInteractionRegistry.InteractionInformation((level, blockPos, relativePos, fluidState) -> !level.getFluidState(relativePos).isEmpty() && !level.getFluidState(relativePos).is(FluidTags.LAVA) && !level.getBlockState(relativePos).is(ESBlocks.ETHER.get()), ESBlocks.THIOQUARTZ_BLOCK.get().defaultBlockState())));
 			event.enqueueWork(ESCommonSetupHandler::commonSetup);
 		}
-	}
-
-	@Mod.EventBusSubscriber(modid = EternalStarlight.ID, bus = Mod.EventBusSubscriber.Bus.MOD)
-	public static class ModEvents {
 
 		@SubscribeEvent
 		public static void onAttributeCreate(EntityAttributeCreationEvent event) {

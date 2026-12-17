@@ -6,16 +6,11 @@ import cn.leolezury.eternalstarlight.common.item.misc.DeferredMobBucketItem;
 import cn.leolezury.eternalstarlight.common.network.ESPacket;
 import cn.leolezury.eternalstarlight.common.network.handler.ESForgeNetworkHandler;
 import cn.leolezury.eternalstarlight.common.platform.registry.*;
-import cn.leolezury.eternalstarlight.common.registry.ESCreativeModeTabs;
-import cn.leolezury.eternalstarlight.common.registry.ESItems;
-import cn.leolezury.eternalstarlight.common.util.ESTags;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -90,8 +85,10 @@ public class ESForgePlatform implements ESPlatform {
 	public <T> RegistrationProvider<T> createNewRegistryProvider(ResourceKey<? extends Registry<T>> key, String namespace) {
 		RegistryBuilder<T> builder = new RegistryBuilder<>();
 		builder.setName(key.location());
+		builder.hasTags();
 		ForgeCustomRegistrationProvider<T> provider = new ForgeCustomRegistrationProvider<>(key, namespace, builder);
 		ESForgePlatform.CUSTOM_REGISTRIES.add(new CustomRegistryEntry<>(builder, provider));
+		REGISTERS.add(provider.deferredRegister);
 
 		return provider;
 	}
@@ -166,11 +163,13 @@ public class ESForgePlatform implements ESPlatform {
 		private final String namespace;
 		private final RegistryBuilder<T> builder;
 		private Supplier<IForgeRegistry<T>> registrySupplier;
+		private final DeferredRegister<T> deferredRegister;
 
 		ForgeCustomRegistrationProvider(ResourceKey<? extends Registry<T>> key, String namespace, RegistryBuilder<T> builder) {
 			this.key = key;
 			this.namespace = namespace;
 			this.builder = builder;
+			this.deferredRegister = DeferredRegister.create(key, namespace);
 		}
 
 		public void bind(Supplier<IForgeRegistry<T>> reg) {
@@ -209,6 +208,7 @@ public class ESForgePlatform implements ESPlatform {
 		@Override
 		public <I extends T> RegistryObject<T, I> register(String id, Supplier<? extends I> supplier) {
 			ResourceLocation loc = new ResourceLocation(namespace, id);
+			net.minecraftforge.registries.RegistryObject<I> forgeObj = deferredRegister.register(id, supplier);
 
 			return new RegistryObject<>() {
 				@Override
@@ -231,9 +231,8 @@ public class ESForgePlatform implements ESPlatform {
 				}
 
 				@Override
-				@SuppressWarnings("unchecked")
 				public I get() {
-					return (I) forgeRegistry().getValue(loc);
+					return forgeObj.get();
 				}
 			};
 		}

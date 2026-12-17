@@ -13,24 +13,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ServerLevel.class)
 public abstract class ServerLevelMixin {
 
-	@Inject(
-		method = "tickChunk",
-		at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/world/level/block/Block;handlePrecipitation(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/biome/Biome$Precipitation;)V",
-			shift = At.Shift.AFTER
-		)
-	)
-	private void afterPrecipitationTick(LevelChunk chunk, int randomTickSpeed, CallbackInfo ci) {
-		ServerLevel level = (ServerLevel)(Object)this;
+	@Inject(method = "tickChunk", at = @At("TAIL"))
+	private void tickWeatherBlocks(LevelChunk chunk, int randomTickSpeed, CallbackInfo ci) {
+		ServerLevel level = (ServerLevel) (Object) this;
+		if (level.dimension() != ESDimensions.STARLIGHT_KEY || level.getRandom().nextInt(16) != 0) return;
 
-		if (level.dimension() == ESDimensions.STARLIGHT_KEY) {
-			ESWeatherUtil.getOrCreateWeathers(level)
-				.getActiveWeather()
-				.ifPresent(instance -> {
-					BlockPos pos = chunk.getPos().getMiddleBlockPosition(level.getMinBuildHeight());
-					instance.getWeather().tickBlock(level, instance.ticksSinceStarted, pos);
-				});
-		}
+		ESWeatherUtil.getOrCreateWeathers(level).getActiveWeather().ifPresent(instance -> {
+			BlockPos pos = level.getBlockRandomPos(chunk.getPos().getMinBlockX(), 0, chunk.getPos().getMinBlockZ(), 15);
+			instance.getWeather().tickBlock(level, instance.ticksSinceStarted, pos);
+		});
 	}
 }
